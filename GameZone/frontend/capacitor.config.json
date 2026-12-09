@@ -1,0 +1,8 @@
+{
+  "appId": "com.gamezone.app",
+  "appName": "GameZone",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "GameZone Dashboard",
+  "short_name": "GameZone",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "description": "Gamezone Management Dashboard for Tablet",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
