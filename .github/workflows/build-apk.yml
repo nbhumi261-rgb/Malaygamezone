@@ -12,6 +12,29 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Bundle frontend into Android assets
+        run: |
+          mkdir -p app/src/main/assets
+          if [ -f "frontend/package.json" ]; then
+            cd frontend
+            npm install
+            if grep -q '"vite"' package.json; then
+              npx vite build --base=./
+            else
+              PUBLIC_URL=. npm run build
+            fi
+            cd ..
+            if [ -d "frontend/dist" ]; then
+              cp -r frontend/dist/* app/src/main/assets/
+            elif [ -d "frontend/build" ]; then
+              cp -r frontend/build/* app/src/main/assets/
+            fi
+          else
+            cp -r frontend/* app/src/main/assets/
+          fi
       - uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools'
